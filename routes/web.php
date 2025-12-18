@@ -1,5 +1,6 @@
 <?php
 
+use App\Enum\RoleEnum;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -29,3 +30,20 @@ Route::get('/contact', function () {
 Route::get('/gallery', function () {
     return view('pages.gallery');
 });
+
+
+    // Role Anggota
+    Route::middleware(['role:' . RoleEnum::ANGGOTA->value])->group(function () {
+        // Endpoint role anggota taruh sini 
+    });
+
+    // Role Pengurus
+    Route::middleware(['role:' . RoleEnum::PENGURUS->value])->group(function () {
+        // Endpoint role pengurus taruh sini 
+    });
+
+    // Role Pembina
+    Route::middleware(['role:' . RoleEnum::PEMBINA->value])->group(function () {
+        // Endpoint role pembina taruh sini 
+    });
+
