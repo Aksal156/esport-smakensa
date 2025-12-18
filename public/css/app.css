@@ -1,0 +1,134 @@
+/* Custom CSS Variables */
+:root {
+    --background: 240 20% 10%;
+    --foreground: 0 0% 98%;
+
+    --card: 240 20% 12%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 240 20% 12%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 347 77% 50%;
+    --primary-foreground: 0 0% 98%;
+
+    --secondary: 240 20% 18%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 240 15% 20%;
+    --muted-foreground: 240 5% 65%;
+
+    --accent: 39 60% 88%;
+    --accent-foreground: 240 20% 10%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 240 15% 25%;
+    --input: 240 15% 25%;
+    --ring: 347 77% 50%;
+
+    --radius: 0.5rem;
+
+    /* Custom E-Sport Colors */
+    --esport-navy: 250 40% 15%;
+    --esport-purple: 255 35% 18%;
+    --esport-crimson: 347 77% 50%;
+    --esport-gold: 39 60% 88%;
+    --esport-dark: 0 0% 10%;
+}
+
+* {
+    border-color: hsl(var(--border));
+}
+
+body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: 'Poppins', sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: 'Oswald', sans-serif;
+}
+
+/* Utility Classes */
+.esport-gradient {
+    background: linear-gradient(135deg, hsl(var(--esport-navy)) 0%, hsl(var(--esport-purple)) 100%);
+}
+
+.esport-glow {
+    box-shadow: 0 0 20px hsl(var(--esport-crimson) / 0.3),
+        0 0 40px hsl(var(--esport-crimson) / 0.1);
+}
+
+.esport-glow-gold {
+    box-shadow: 0 0 20px hsl(var(--esport-gold) / 0.3),
+        0 0 40px hsl(var(--esport-gold) / 0.1);
+}
+
+.shield-card {
+    clip-path: polygon(0 0, 100% 0, 100% 85%, 50% 100%, 0 85%);
+}
+
+.sharp-card {
+    clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+}
+
+.esport-divider {
+    background: linear-gradient(90deg, transparent 0%, hsl(var(--esport-crimson)) 50%, transparent 100%);
+    height: 2px;
+}
+
+.text-gradient {
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    background-image: linear-gradient(135deg, hsl(var(--esport-gold)) 0%, hsl(var(--primary)) 100%);
+}
+
+/* Animations */
+@keyframes glow {
+    from {
+        box-shadow: 0 0 10px hsl(var(--esport-crimson) / 0.3);
+    }
+
+    to {
+        box-shadow: 0 0 20px hsl(var(--esport-crimson) / 0.5),
+            0 0 30px hsl(var(--esport-crimson) / 0.3);
+    }
+}
+
+.animate-glow {
+    animation: glow 2s ease-in-out infinite alternate;
+}
+
+/* Responsive Utilities */
+@media (max-width: 640px) {
+    .container {
+        padding: 1rem;
+    }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: hsl(var(--background));
+}
+
+::-webkit-scrollbar-thumb {
+    background: hsl(var(--primary));
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--primary) / 0.8);
+}
