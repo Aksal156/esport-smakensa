@@ -1,12 +1,14 @@
 <?php
 
+namespace Database\Seeders;
+
 use Illuminate\Database\Seeder;
 use Spatie\Permission\Models\Role;
 use Spatie\Permission\Models\Permission;
 
 class RolePermissionSeeder extends Seeder
 {
-    public function run()
+    public function run(): void
     {
         $permissions = [
             'view own profile',
@@ -31,9 +33,9 @@ class RolePermissionSeeder extends Seeder
             Permission::firstOrCreate(['name' => $permission]);
         }
 
-        $anggota = Role::firstOrCreate(['name' => 'anggota']);
+        $anggota  = Role::firstOrCreate(['name' => 'anggota']);
         $pengurus = Role::firstOrCreate(['name' => 'pengurus']);
-        $pembina = Role::firstOrCreate(['name' => 'pembina']);
+        $pembina  = Role::firstOrCreate(['name' => 'pembina']);
 
         $anggota->syncPermissions([
             'view own profile',
