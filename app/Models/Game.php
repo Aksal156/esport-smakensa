@@ -11,5 +11,23 @@ class Game extends Model
         'slug',
     ];
 
-    
+    public function role()
+    {
+        return $this->hasMany(GameRole::class);
+    }
+
+    public function member()
+    {
+        return $this->hasMany(Member::class);
+    }
+
+    public function event()
+    {
+        return $this->hasMany(Event::class);
+    }
+
+    public function achievement()
+    {
+        return $this->hasMany(Achievement::class);
+    }
 }

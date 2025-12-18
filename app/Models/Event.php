@@ -19,4 +19,14 @@ class Event extends Model
         'mulai' => 'date',
         'selesai' => 'date'
     ];
+
+    public function game()
+    {
+        return $this->belongsTo(Game::class);
+    }
+
+    public function attedance()
+    {
+        return $this->hasMany(Attedance::class);
+    }
 }

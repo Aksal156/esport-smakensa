@@ -23,4 +23,24 @@ class Member extends Model
     protected $casts = [
         'joined_at' => 'date'
     ];
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function game()
+    {
+        return $this->belongsTo(Game::class);
+    }
+
+    public function gameRole()
+    {
+        return $this->belongsTo(GameRole::class);
+    }
+
+    public function attendance()
+    {
+        return $this->hasMany(Attedance::class);
+    }
 }

@@ -49,4 +49,14 @@ class User extends Authenticatable
             'last_login_at' => 'datetime',
         ];
     }
+
+    public function member()
+    {
+        return $this->hasOne(Member::class);
+    }
+
+    public function staff()
+    {
+        return $this->hasOne(Staff::class);
+    }
 }
